@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Список для чтения</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div>
+        <h1>Список для чтения</h1>
+      </div>
+    </header>
+    <section class="panel" aria-labelledby="add-title">
+      <h2 id="add-title">Добавить книгу</h2>
+      <form id="book-form" class="add-form">
+        <label class="visually-hidden" for="book-input">Название книги</label>
+        <input id="book-input" type="text" placeholder="Например, Мастер и Маргарита" autocomplete="off">
+        <button class="button button--primary" type="submit">Добавить</button>
+      </form>
+      <p class="hint">Название не должно быть пустым.</p>
+      <p id="form-message" class="message" role="status" aria-live="polite"></p>
+    </section>
+    <section class="list-section" aria-labelledby="list-title">
+      <div class="list-heading">
+        <div>
+          <h2 id="list-title">Мой список <span id="book-count" class="count">0</span></h2>
+        </div>
+        <div class="filters" role="group" aria-label="Фильтр книг">
+          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">Все</button>
+          <button class="filter-button" type="button" data-filter="unread" aria-pressed="false">К прочтению</button>
+          <button class="filter-button" type="button" data-filter="read" aria-pressed="false">Прочитано</button>
+        </div>
+      </div>
+      <ul id="book-list" class="book-list"></ul>
+      <div id="empty-state" class="empty-state">
+        <h3>Здесь пока пусто</h3>
+        <p>Добавьте первую книгу или выберите другой фильтр.</p>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
